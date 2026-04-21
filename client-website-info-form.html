@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Website Project Information Form</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #11100e;
+      --panel: #fbfaf7;
+      --panel-soft: #f2efe8;
+      --ink: #1b1a18;
+      --muted: #746f66;
+      --line: #d8cfbd;
+      --brand: #9b7a35;
+      --brand-dark: #745820;
+      --accent: #22564b;
+      --focus: rgba(155, 122, 53, 0.24);
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.22);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        linear-gradient(120deg, rgba(155, 122, 53, 0.20), transparent 36%),
+        linear-gradient(315deg, rgba(34, 86, 75, 0.20), transparent 34%),
+        var(--bg);
+      color: var(--panel);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    .app {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 34px 0;
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 24px;
+      padding: 22px;
+      border: 1px solid rgba(216, 207, 189, 0.28);
+      border-radius: var(--radius);
+      background: rgba(251, 250, 247, 0.06);
+      backdrop-filter: blur(18px);
+    }
+
+    .topbar > * {
+      min-width: 0;
+    }
+
+    .eyebrow {
+      margin: 0 0 4px;
+      color: #d8bf7a;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.35rem;
+      line-height: 1.18;
+      letter-spacing: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .status {
+      min-width: 210px;
+      padding: 12px 14px;
+      color: var(--panel);
+      background: rgba(251, 250, 247, 0.08);
+      border: 1px solid rgba(216, 207, 189, 0.30);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.16);
+    }
+
+    .status strong {
+      display: block;
+      font-size: 1.45rem;
+      line-height: 1;
+      color: #d8bf7a;
+    }
+
+    .status span {
+      color: #d7d1c4;
+      font-size: 0.92rem;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .main {
+      display: grid;
+      gap: 14px;
+    }
+
+    fieldset,
+    .side-panel {
+      margin: 0;
+      padding: 20px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-top: 2px solid rgba(155, 122, 53, 0.62);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    legend {
+      display: block;
+      float: left;
+      width: 100%;
+      margin: 0 0 16px;
+      padding: 0;
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    legend + * {
+      clear: both;
+    }
+
+    .side-panel h2 {
+      padding: 0;
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .side-panel h2 {
+      margin: 0 0 12px;
+      padding: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid > * {
+      min-width: 0;
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.9rem;
+      line-height: 1.35;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      color: var(--ink);
+      background: #fffdfa;
+      border: 1px solid #d7ccba;
+      border-radius: var(--radius);
+      outline: none;
+      line-height: 1.35;
+      min-width: 0;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    textarea {
+      min-height: 116px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 4px var(--focus);
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .choice {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 9px 10px;
+      background: var(--panel-soft);
+      border: 1px solid #d9cfbe;
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-weight: 650;
+      line-height: 1.25;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      user-select: none;
+    }
+
+    .choice input {
+      width: 17px;
+      min-height: 17px;
+      height: 17px;
+      margin: 0;
+      accent-color: var(--brand);
+      flex: 0 0 auto;
+    }
+
+    .choice:has(input:checked) {
+      border-color: var(--brand);
+      background: #f7f0de;
+      color: var(--brand-dark);
+    }
+
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .color-field {
+      display: grid;
+      min-width: 0;
+      gap: 7px;
+    }
+
+    .color-row {
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: 8px;
+      align-items: center;
+    }
+
+    .color-row input[type="color"] {
+      width: 52px;
+      height: 44px;
+      min-height: 44px;
+      padding: 4px;
+      cursor: pointer;
+    }
+
+    .side {
+      position: sticky;
+      top: 18px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .send-stack {
+      display: grid;
+      gap: 10px;
+    }
+
+    .button-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 13px;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 0.12s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .primary {
+      width: 100%;
+      color: #fff;
+      background: linear-gradient(135deg, #9b7a35, #745820);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .primary:hover {
+      background: linear-gradient(135deg, #af8d46, #745820);
+    }
+
+    .secondary {
+      color: var(--ink);
+      background: #fffdfa;
+      border-color: #d7ccba;
+    }
+
+    .secondary:hover {
+      border-color: var(--brand);
+      color: var(--brand-dark);
+    }
+
+    .preview {
+      min-height: 220px;
+      max-height: 440px;
+      overflow: auto;
+      padding: 12px;
+      color: #344054;
+      background: #fffdfa;
+      border: 1px solid #d7ccba;
+      border-radius: var(--radius);
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
+    .success {
+      display: none;
+      margin: 0;
+      padding: 10px 12px;
+      color: #14532d;
+      background: #dff5ea;
+      border: 1px solid #8fd4ad;
+      border-radius: var(--radius);
+      font-weight: 750;
+    }
+
+    .success.show {
+      display: block;
+    }
+
+    @media (max-width: 940px) {
+      .topbar,
+      form {
+        grid-template-columns: 1fr;
+      }
+
+      .status {
+        min-width: 0;
+        width: 100%;
+      }
+
+      .side {
+        position: static;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .app {
+        width: min(100% - 22px, 1180px);
+        padding: 18px 0;
+      }
+
+      fieldset,
+      .side-panel {
+        padding: 14px;
+      }
+
+      .grid,
+      .grid.three,
+      .choice-grid,
+      .color-grid,
+      .button-row {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 1.65rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Website Brief</p>
+        <h1>Client Information</h1>
+      </div>
+      <div class="status" aria-live="polite">
+        <strong id="progressPercent">0%</strong>
+        <span>Completion</span>
+      </div>
+    </header>
+
+    <form id="briefForm">
+      <input id="designerEmail" name="designerEmail" type="hidden" value="your-email@example.com">
+      <div class="main">
+        <fieldset>
+          <legend>Client Contact</legend>
+          <div class="grid">
+            <label>
+              Client Name *
+              <input name="clientName" type="text" autocomplete="name" required>
+            </label>
+            <label>
+              Business / Brand Name *
+              <input name="businessName" type="text" required>
+            </label>
+            <label>
+              Phone Number *
+              <input name="phone" type="tel" autocomplete="tel" required>
+            </label>
+            <label>
+              Email
+              <input name="email" type="email" autocomplete="email">
+            </label>
+            <label class="full">
+              Address / Social Link
+              <input name="contactLink" type="text">
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Project Basic</legend>
+          <div class="grid">
+            <label>
+              Website Type *
+              <select name="websiteType" required>
+                <option value="">Select</option>
+                <option>Business Website</option>
+                <option>Online Shop / E-commerce</option>
+                <option>Portfolio</option>
+                <option>Booking / Appointment</option>
+                <option>Education / Course</option>
+                <option>Restaurant / Cafe</option>
+                <option>Blog / News</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>
+              Domain Status *
+              <select name="domainStatus" required>
+                <option value="">Select</option>
+                <option>Already have one</option>
+                <option>Do not have one yet</option>
+                <option>Need help buying one</option>
+                <option>Not sure</option>
+              </select>
+            </label>
+            <label>
+              Hosting Status *
+              <select name="hostingStatus" required>
+                <option value="">Select</option>
+                <option>Already have hosting</option>
+                <option>Do not have hosting yet</option>
+                <option>Need help buying hosting</option>
+                <option>Not sure</option>
+              </select>
+            </label>
+            <label>
+              Existing website link
+              <input name="existingWebsite" type="url">
+            </label>
+            <label class="full">
+              Main Website Goal *
+              <textarea name="mainGoal" required></textarea>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Required Pages</legend>
+          <div class="choice-grid" data-group="pages">
+            <label class="choice"><input type="checkbox" name="pages" value="Home"> Home</label>
+            <label class="choice"><input type="checkbox" name="pages" value="About"> About</label>
+            <label class="choice"><input type="checkbox" name="pages" value="Services"> Services</label>
+            <label class="choice"><input type="checkbox" name="pages" value="Products"> Products</label>
+            <label class="choice"><input type="checkbox" name="pages" value="Pricing"> Pricing</label>
+            <label class="choice"><input type="checkbox" name="pages" value="Gallery"> Gallery</label>
+            <label class="choice"><input type="checkbox" name="pages" value="Testimonials"> Testimonials</label>
+            <label class="choice"><input type="checkbox" name="pages" value="Contact"> Contact</label>
+            <label class="choice"><input type="checkbox" name="pages" value="Blog / News"> Blog / News</label>
+            <label class="choice"><input type="checkbox" name="pages" value="FAQ"> FAQ</label>
+            <label class="choice"><input type="checkbox" name="pages" value="Booking"> Booking</label>
+            <label class="choice"><input type="checkbox" name="pages" value="Other"> Other</label>
+          </div>
+          <label style="margin-top: 14px;">
+            Extra Pages / Notes
+            <textarea name="pageNotes"></textarea>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Features</legend>
+          <div class="choice-grid" data-group="features">
+            <label class="choice"><input type="checkbox" name="features" value="Contact Form"> Contact Form</label>
+            <label class="choice"><input type="checkbox" name="features" value="Google Map"> Google Map</label>
+            <label class="choice"><input type="checkbox" name="features" value="Live Chat"> Live Chat</label>
+            <label class="choice"><input type="checkbox" name="features" value="Online Payment"> Online Payment</label>
+            <label class="choice"><input type="checkbox" name="features" value="Order System"> Order System</label>
+            <label class="choice"><input type="checkbox" name="features" value="Booking Calendar"> Booking Calendar</label>
+            <label class="choice"><input type="checkbox" name="features" value="Member Login"> Member Login</label>
+            <label class="choice"><input type="checkbox" name="features" value="Admin Dashboard"> Admin Dashboard</label>
+            <label class="choice"><input type="checkbox" name="features" value="Multi-language"> Multi-language</label>
+            <label class="choice"><input type="checkbox" name="features" value="SEO Setup"> SEO Setup</label>
+            <label class="choice"><input type="checkbox" name="features" value="Analytics"> Analytics</label>
+            <label class="choice"><input type="checkbox" name="features" value="Social Links"> Social Links</label>
+          </div>
+          <label style="margin-top: 14px;">
+            Extra Features / Details
+            <textarea name="featureNotes"></textarea>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Branding & Content</legend>
+          <div class="grid">
+            <label>
+              Logo Status *
+              <select name="logoStatus" required>
+                <option value="">Select</option>
+                <option>Logo is ready</option>
+                <option>Need logo design</option>
+                <option>Not sure</option>
+              </select>
+            </label>
+            <label>
+              Content Status *
+              <select name="contentStatus" required>
+                <option value="">Select</option>
+                <option>Text and images are ready</option>
+                <option>Some content is ready</option>
+                <option>Need content writing</option>
+                <option>Not sure</option>
+              </select>
+            </label>
+            <div class="full">
+              <label style="margin-bottom: 8px;">Theme Color Codes</label>
+              <div class="color-grid">
+                <label class="color-field">
+                  Primary Brand Color
+                  <span class="color-row">
+                    <input type="color" name="themePrimaryColor" value="#9b7a35" data-color-text="themePrimaryColorCode">
+                    <input type="text" name="themePrimaryColorCode" value="#9B7A35" maxlength="7" pattern="#[0-9A-Fa-f]{6}">
+                  </span>
+                </label>
+                <label class="color-field">
+                  Secondary / Accent Color
+                  <span class="color-row">
+                    <input type="color" name="themeAccentColor" value="#22564b" data-color-text="themeAccentColorCode">
+                    <input type="text" name="themeAccentColorCode" value="#22564B" maxlength="7" pattern="#[0-9A-Fa-f]{6}">
+                  </span>
+                </label>
+                <label class="color-field">
+                  Background Color
+                  <span class="color-row">
+                    <input type="color" name="themeBackgroundColor" value="#11100e" data-color-text="themeBackgroundColorCode">
+                    <input type="text" name="themeBackgroundColorCode" value="#11100E" maxlength="7" pattern="#[0-9A-Fa-f]{6}">
+                  </span>
+                </label>
+                <label class="color-field">
+                  Text Color
+                  <span class="color-row">
+                    <input type="color" name="themeTextColor" value="#1b1a18" data-color-text="themeTextColorCode">
+                    <input type="text" name="themeTextColorCode" value="#1B1A18" maxlength="7" pattern="#[0-9A-Fa-f]{6}">
+                  </span>
+                </label>
+                <label class="color-field">
+                  Primary Button Color
+                  <span class="color-row">
+                    <input type="color" name="buttonPrimaryColor" value="#9b7a35" data-color-text="buttonPrimaryColorCode">
+                    <input type="text" name="buttonPrimaryColorCode" value="#9B7A35" maxlength="7" pattern="#[0-9A-Fa-f]{6}">
+                  </span>
+                </label>
+                <label class="color-field">
+                  Button Text Color
+                  <span class="color-row">
+                    <input type="color" name="buttonTextColor" value="#ffffff" data-color-text="buttonTextColorCode">
+                    <input type="text" name="buttonTextColorCode" value="#FFFFFF" maxlength="7" pattern="#[0-9A-Fa-f]{6}">
+                  </span>
+                </label>
+                <label class="color-field">
+                  Secondary Button Color
+                  <span class="color-row">
+                    <input type="color" name="buttonSecondaryColor" value="#fffdfa" data-color-text="buttonSecondaryColorCode">
+                    <input type="text" name="buttonSecondaryColorCode" value="#FFFDFA" maxlength="7" pattern="#[0-9A-Fa-f]{6}">
+                  </span>
+                </label>
+                <label class="color-field">
+                  Button Hover Color
+                  <span class="color-row">
+                    <input type="color" name="buttonHoverColor" value="#745820" data-color-text="buttonHoverColorCode">
+                    <input type="text" name="buttonHoverColorCode" value="#745820" maxlength="7" pattern="#[0-9A-Fa-f]{6}">
+                  </span>
+                </label>
+              </div>
+            </div>
+            <label>
+              Other Preferred Colors
+              <input name="colors" type="text">
+            </label>
+            <label>
+              Colors to Avoid
+              <input name="avoidColors" type="text">
+            </label>
+            <label>
+              Button Shape
+              <select name="buttonShape">
+                <option value="">Select</option>
+                <option>Sharp corners</option>
+                <option>Slightly rounded</option>
+                <option>Fully rounded / pill</option>
+              </select>
+            </label>
+            <label>
+              Button Style
+              <select name="buttonStyle">
+                <option value="">Select</option>
+                <option>Solid fill</option>
+                <option>Outline</option>
+                <option>Soft / muted fill</option>
+                <option>Gradient</option>
+              </select>
+            </label>
+            <label class="full">
+              Button Style Notes
+              <textarea name="buttonStyleNotes"></textarea>
+            </label>
+            <label class="full">
+              Reference Website Links
+              <textarea name="referenceSites"></textarea>
+            </label>
+            <label class="full">
+              Social media links
+              <textarea name="socialLinks"></textarea>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Timeline & Budget</legend>
+          <div class="grid three">
+            <label>
+              Preferred Start Date
+              <input name="startDate" type="date">
+            </label>
+            <label>
+              Target Launch Date *
+              <input name="deadline" type="date" required>
+            </label>
+            <label>
+              Estimated Budget *
+              <input name="budget" type="text" required>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Additional Notes</legend>
+          <div class="grid">
+            <label class="full">
+              Additional Notes
+              <textarea name="extraNotes"></textarea>
+            </label>
+            <label class="choice full">
+              <input name="confirmInfo" type="checkbox" value="Confirmed" required>
+              I confirm that the information provided is accurate. *
+            </label>
+          </div>
+        </fieldset>
+      </div>
+
+      <aside class="side">
+        <section class="side-panel">
+          <h2>Send</h2>
+          <div class="send-stack">
+            <button class="btn primary" type="submit">
+              <span aria-hidden="true">✉</span>
+              Send by Email
+            </button>
+            <div class="button-row">
+              <button class="btn secondary" id="copyBtn" type="button">
+                <span aria-hidden="true">⧉</span>
+                Copy
+              </button>
+              <button class="btn secondary" id="downloadBtn" type="button">
+                <span aria-hidden="true">⇩</span>
+                Download
+              </button>
+            </div>
+            <button class="btn secondary" id="clearBtn" type="button">
+              <span aria-hidden="true">×</span>
+              Clear
+            </button>
+            <p id="message" class="success"></p>
+          </div>
+        </section>
+
+        <section class="side-panel">
+          <h2>Preview</h2>
+          <div id="preview" class="preview" aria-live="polite"></div>
+        </section>
+      </aside>
+    </form>
+  </main>
+
+  <script>
+    const form = document.getElementById('briefForm');
+    const preview = document.getElementById('preview');
+    const message = document.getElementById('message');
+    const progressPercent = document.getElementById('progressPercent');
+    const storageKey = 'clientWebsiteBriefDraft';
+
+    function getCheckedValues(name) {
+      return Array.from(form.querySelectorAll(`input[name="${name}"]:checked`)).map((item) => item.value);
+    }
+
+    function getValue(name) {
+      const field = form.elements[name];
+      if (!field) return '';
+      if (field.type === 'checkbox') return field.checked ? field.value : '';
+      return field.value.trim();
+    }
+
+    function buildSummary() {
+      const pages = getCheckedValues('pages');
+      const features = getCheckedValues('features');
+
+      return [
+        'WEBSITE PROJECT INFORMATION',
+        '',
+        'CLIENT CONTACT',
+        `Client Name: ${getValue('clientName') || '-'}`,
+        `Business / Brand: ${getValue('businessName') || '-'}`,
+        `Phone: ${getValue('phone') || '-'}`,
+        `Email: ${getValue('email') || '-'}`,
+        `Address / Social Link: ${getValue('contactLink') || '-'}`,
+        '',
+        'PROJECT BASIC',
+        `Website Type: ${getValue('websiteType') || '-'}`,
+        `Domain Status: ${getValue('domainStatus') || '-'}`,
+        `Hosting Status: ${getValue('hostingStatus') || '-'}`,
+        `Existing Website: ${getValue('existingWebsite') || '-'}`,
+        `Main Goal: ${getValue('mainGoal') || '-'}`,
+        '',
+        'PAGES',
+        pages.length ? pages.map((page) => `- ${page}`).join('\n') : '-',
+        `Page Notes: ${getValue('pageNotes') || '-'}`,
+        '',
+        'FEATURES',
+        features.length ? features.map((feature) => `- ${feature}`).join('\n') : '-',
+        `Feature Notes: ${getValue('featureNotes') || '-'}`,
+        '',
+        'BRANDING & CONTENT',
+        `Logo Status: ${getValue('logoStatus') || '-'}`,
+        `Content Status: ${getValue('contentStatus') || '-'}`,
+        '',
+        'THEME COLOR CODES',
+        `Primary Brand Color: ${getValue('themePrimaryColorCode') || '-'}`,
+        `Secondary / Accent Color: ${getValue('themeAccentColorCode') || '-'}`,
+        `Background Color: ${getValue('themeBackgroundColorCode') || '-'}`,
+        `Text Color: ${getValue('themeTextColorCode') || '-'}`,
+        `Other Preferred Colors: ${getValue('colors') || '-'}`,
+        `Colors to Avoid: ${getValue('avoidColors') || '-'}`,
+        '',
+        'BUTTON COLORS',
+        `Primary Button Color: ${getValue('buttonPrimaryColorCode') || '-'}`,
+        `Button Text Color: ${getValue('buttonTextColorCode') || '-'}`,
+        `Secondary Button Color: ${getValue('buttonSecondaryColorCode') || '-'}`,
+        `Button Hover Color: ${getValue('buttonHoverColorCode') || '-'}`,
+        `Button Shape: ${getValue('buttonShape') || '-'}`,
+        `Button Style: ${getValue('buttonStyle') || '-'}`,
+        `Button Style Notes: ${getValue('buttonStyleNotes') || '-'}`,
+        '',
+        `Reference Sites: ${getValue('referenceSites') || '-'}`,
+        `Social Links: ${getValue('socialLinks') || '-'}`,
+        '',
+        'TIMELINE & BUDGET',
+        `Start Date: ${getValue('startDate') || '-'}`,
+        `Deadline: ${getValue('deadline') || '-'}`,
+        `Budget: ${getValue('budget') || '-'}`,
+        '',
+        'ADDITIONAL NOTES',
+        getValue('extraNotes') || '-',
+        '',
+        `Confirmed: ${getValue('confirmInfo') || 'No'}`
+      ].join('\n');
+    }
+
+    function updatePreview() {
+      preview.textContent = buildSummary();
+      updateProgress();
+      saveDraft();
+    }
+
+    function updateProgress() {
+      const requiredFields = Array.from(form.querySelectorAll('[required]'));
+      const filled = requiredFields.filter((field) => {
+        if (field.type === 'checkbox') return field.checked;
+        return field.value.trim() !== '';
+      }).length;
+      const percent = requiredFields.length ? Math.round((filled / requiredFields.length) * 100) : 0;
+      progressPercent.textContent = `${percent}%`;
+    }
+
+    function showMessage(text) {
+      message.textContent = text;
+      message.classList.add('show');
+      window.setTimeout(() => message.classList.remove('show'), 3500);
+    }
+
+    function normalizeHex(value) {
+      const trimmed = value.trim();
+      return /^#[0-9A-Fa-f]{6}$/.test(trimmed) ? trimmed.toUpperCase() : '';
+    }
+
+    function syncColorPairs() {
+      form.querySelectorAll('input[type="color"][data-color-text]').forEach((colorInput) => {
+        const textInput = form.elements[colorInput.dataset.colorText];
+        if (!textInput) return;
+
+        const textValue = normalizeHex(textInput.value);
+        if (textValue) {
+          colorInput.value = textValue;
+          textInput.value = textValue;
+        } else {
+          textInput.value = colorInput.value.toUpperCase();
+        }
+      });
+    }
+
+    function setupColorPairs() {
+      form.querySelectorAll('input[type="color"][data-color-text]').forEach((colorInput) => {
+        const textInput = form.elements[colorInput.dataset.colorText];
+        if (!textInput) return;
+
+        colorInput.addEventListener('input', () => {
+          textInput.value = colorInput.value.toUpperCase();
+          updatePreview();
+        });
+
+        textInput.addEventListener('input', () => {
+          const textValue = normalizeHex(textInput.value);
+          if (textValue) {
+            colorInput.value = textValue;
+          }
+          updatePreview();
+        });
+      });
+    }
+
+    function saveDraft() {
+      const data = new FormData(form);
+      const draft = {};
+      data.forEach((value, key) => {
+        if (draft[key]) {
+          draft[key] = Array.isArray(draft[key]) ? [...draft[key], value] : [draft[key], value];
+        } else {
+          draft[key] = value;
+        }
+      });
+      localStorage.setItem(storageKey, JSON.stringify(draft));
+    }
+
+    function loadDraft() {
+      const raw = localStorage.getItem(storageKey);
+      if (!raw) return;
+
+      try {
+        const draft = JSON.parse(raw);
+        Object.entries(draft).forEach(([key, value]) => {
+          const fields = Array.from(form.querySelectorAll(`[name="${key}"]`));
+          fields.forEach((field) => {
+            if (field.type === 'checkbox') {
+              field.checked = Array.isArray(value) ? value.includes(field.value) : value === field.value;
+            } else if (field.type === 'radio') {
+              field.checked = field.value === value;
+            } else {
+              field.value = value;
+            }
+          });
+        });
+      } catch (error) {
+        localStorage.removeItem(storageKey);
+      }
+    }
+
+    function validateForm() {
+      if (form.reportValidity()) return true;
+      showMessage('Required fields missing.');
+      return false;
+    }
+
+    form.addEventListener('input', updatePreview);
+    form.addEventListener('change', updatePreview);
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!validateForm()) return;
+
+      const designerEmail = getValue('designerEmail');
+      const subject = `Website Brief - ${getValue('businessName') || getValue('clientName') || 'Client'}`;
+      const body = buildSummary();
+      const mailLink = `mailto:${encodeURIComponent(designerEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailLink;
+      showMessage('Email opened.');
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      if (!validateForm()) return;
+
+      try {
+        await navigator.clipboard.writeText(buildSummary());
+        showMessage('Copied.');
+      } catch (error) {
+        preview.focus();
+        showMessage('Copy failed.');
+      }
+    });
+
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      if (!validateForm()) return;
+
+      const businessName = (getValue('businessName') || 'client').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase();
+      const blob = new Blob([buildSummary()], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `${businessName}-website-brief.txt`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      showMessage('Downloaded.');
+    });
+
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      if (!confirm('Clear all data?')) return;
+      form.reset();
+      document.getElementById('designerEmail').value = 'your-email@example.com';
+      localStorage.removeItem(storageKey);
+      updatePreview();
+      showMessage('Cleared.');
+    });
+
+    loadDraft();
+    syncColorPairs();
+    setupColorPairs();
+    updatePreview();
+  </script>
+</body>
+</html>
